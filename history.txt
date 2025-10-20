@@ -1,0 +1,992 @@
+    1  cd ..
+    2  ls -l
+    3  cd
+    4  ls
+    5  cd 010825-ptm
+    6  ls
+    7  #ls kirill#
+    8  cd kirill
+    9  ls -l
+   10  cd
+   11  cd /opt/010825-ptm/kirill
+   12  ls -l
+   13  vi script3.sh
+   14  chmod u+x
+   15  chmod u+x script3.sh
+   16  ls -l
+   17  ./script3.sh
+   18  crontab -e
+   19  ls -l
+   20  cd /opt/chumak/test3
+   21  ls -l
+   22  cat script.sh
+   23  cd /opt/010825-ptm/kirill
+   24  ls -l
+   25  cat output.log
+   26  cd /opt/010825-ptm/kateryna/
+   27  ls -l
+   28  vi script3.sh
+   29  chmod u+x script3.sh 
+   30  ls -l
+   31  ./script3.sh 
+   32  cd /opt/chumak/test3
+   33  ls -l
+   34  cat script.sh 
+   35  cd /opt/010825-ptm/kateryna/
+   36  ls -l
+   37  crontab -e
+   38  cat /var/spool/mail/ec2-user
+   39  cat /var/spool/mail/ec2-user | wc -l
+   40  cat /var/spool/mail/ec2-user | grep "Aug"
+   41  cat /var/spool/mail/root
+   42  sudo cat /var/spool/mail/root
+   43  ls -l
+   44  cat output.log 
+   45  crontab -r
+   46  crontab -l
+   47  cd /opt/010825-ptm/SEREGA
+   48  vi script.sh
+   49  ls -la
+   50  sudo su
+   51  crontab --help
+   52  crontab -l
+   53  crontab --help
+   54  crontab -e
+   55  cd /opt/010825-ptm/katya
+   56  ls -l
+   57  vi script3.sh
+   58  ls -l
+   59  chmod u+x script3.sh
+   60  ls -l
+   61  ./script3.sh
+   62  cat /var/spool/mail/ec2-user
+   63  cat /var/spool/mail/ec2-user | wc -l
+   64  cat /var/spool/mail/ec2-user | grep "Aug"
+   65  cat /var/spool/mail/root
+   66  sudo cat /var/spool/mail/root
+   67  ls -l
+   68  mkdir -p ~/hw17
+   69  cd ~/hw17
+   70  cat > ping_watch.sh <<'EOF'
+   71  set -euo pipefail
+   72  THRESHOLD_MS=100 
+   73  FAIL_LIMIT=3
+   74  SLEEP_SEC=1 
+   75  if [ $# -ge 1 ] && [ -n "${1:-}" ]; then
+   76    TARGET="$1"
+   77  else
+   78    read -r -p "Enter host or IP to ping: " TARGET
+   79    [ -z "$TARGET" ] && { echo "No target specified."; exit 1; }
+   80  fi
+   81  echo "Pinging $TARGET every ${SLEEP_SEC}s. Threshold: ${THRESHOLD_MS} ms. Ctrl+C to stop."
+   82  fail_count=0
+   83  while true; do
+   84    timestamp=$(date +"%H:%M:%S")
+   85    if ping_output=$(ping -c 1 -W 1 "$TARGET" 2>&1); then
+   86      rtt=$(awk -F'time=' '/time=/{print $2}' <<< "$ping_output" | awk '{print $1}')
+   87      echo "$timestamp  RTT=${rtt} ms"
+   88      fail_count=0
+   89      if awk -v r="$rtt" -v t="$THRESHOLD_MS" 'BEGIN{exit (r>t)?0:1}'; then
+   90        echo "WARNING: RTT ${rtt} ms > ${THRESHOLD_MS} ms"
+   91      fi
+   92    else
+   93      echo "$timestamp  PING FAILED (no reply)"
+   94      fail_count=$((fail_count+1))
+   95      if [ "$fail_count" -ge "$FAIL_LIMIT" ]; then
+   96        echo "ALERT: ${fail_count} consecutive ping failures to $TARGET"
+   97      fi
+   98    fi
+   99  sleep "$SLEEP_SEC"sleep "$SLEEP_SEC"
+  100  cat > ping_watch.sh <<'EOF'
+  101  set -euo pipefail
+  102  THRESHOLD_MS=100 
+  103  FAIL_LIMIT=3
+  104  SLEEP_SEC=1 
+  105  if [ $# -ge 1 ] && [ -n "${1:-}" ]; then
+  106    TARGET="$1"
+  107  else
+  108    read -r -p "Enter host or IP to ping: " TARGET
+  109    [ -z "$TARGET" ] && { echo "No target specified."; exit 1; }
+  110  fi
+  111  echo "Pinging $TARGET every ${SLEEP_SEC}s. Threshold: ${THRESHOLD_MS} ms. Ctrl+C to stop."
+  112  fail_count=0
+  113  while true; do
+  114    timestamp=$(date +"%H:%M:%S")
+  115    if ping_output=$(ping -c 1 -W 1 "$TARGET" 2>&1); then
+  116      rtt=$(awk -F'time=' '/time=/{print $2}' <<< "$ping_output" | awk '{print $1}')
+  117      echo "$timestamp  RTT=${rtt} ms"
+  118      fail_count=0
+  119      if awk -v r="$rtt" -v t="$THRESHOLD_MS" 'BEGIN{exit (r>t)?0:1}'; then
+  120        echo "WARNING: RTT ${rtt} ms > ${THRESHOLD_MS} ms"
+  121      fi
+  122    else
+  123      echo "$timestamp  PING FAILED (no reply)"
+  124      fail_count=$((fail_count+1))
+  125      if [ "$fail_count" -ge "$FAIL_LIMIT" ]; then
+  126        echo "ALERT: ${fail_count} consecutive ping failures to $TARGET"
+  127      fi
+  128    fi
+  129  sleep "$SLEEP_SEC"sleep "$SLEEP_SEC"
+  130  done
+  131  eof
+  132  cd ~/hw17
+  133  rm -f ping_watch.sh
+  134  exit
+  135  cd ~/hw17
+  136  rm -f ping_watch.sh
+  137  cat > ping_watch.sh <<'EOF'
+  138  THRESHOLD_MS=100
+  139  FAIL_LIMIT=3
+  140  SLEEP_SEC=1
+  141  if [ $# -ge 1 ] && [ -n "$1" ]; then
+  142    TARGET="$1"
+  143  else
+  144    read -r -p "Enter host or IP to ping: " TARGET
+  145    [ -z "$TARGET" ] && { echo "No target specified."; exit 1; }
+  146  fi
+  147  echo "Pinging $TARGET every ${SLEEP_SEC}s. Threshold: ${THRESHOLD_MS} ms. Ctrl+C to stop."
+  148  fail_count=0
+  149  while true; do
+  150    ts=$(date +"%H:%M:%S")
+  151    if out=$(ping -c 1 -W 1 "$TARGET" 2>&1); then
+  152      rtt=$(awk -F'time=' '/time=/{print $2}' <<< "$out" | awk '{print $1}')
+  153      echo "$ts  RTT=${rtt} ms"
+  154      fail_count=0
+  155  awk -v r="$rtt" -v t="$THRESHOLD_MS" 'BEGIN{if(r>t) print "WARNING: RTT " r " ms > " t " ms"}'
+  156    else
+  157      echo "$ts  PING FAILED (no reply)"
+  158      fail_count=$((fail_count+1))
+  159      if [ "$fail_count" -ge "$FAIL_LIMIT" ]; then
+  160        echo "ALERT: ${fail_count} consecutive ping failures to $TARGET"
+  161      fi
+  162    fi
+  163    sleep "$SLEEP_SEC"
+  164  done
+  165  EOF
+  166  chmod +x ping_watch.sh
+  167  ./ping_watch.sh 8.8.8.8
+  168  cd ~/git-branch/linux-scripts
+  169  exit
+  170  mkdir Arsenii
+  171  cd Arsenii
+  172  nano task_arsenii
+  173  pwd
+  174  rm -f /home/ec2-user/Arsenii/task_arsenii
+  175  ls -l
+  176  nano task_arsenii.sh
+  177  tast_arsenii.sh
+  178  nano task_arsenii.sh
+  179  chmod u+x task_arsenii.sh 
+  180  ./task_arsenii.sh 
+  181  nano task_arsenii.sh
+  182  chmod u+x task_arsenii.sh 
+  183  ./task_arsenii.sh 
+  184  crontab -e
+  185  crontab -l
+  186  crontab -e
+  187  cd ..
+  188  crontab -l
+  189  crontab -e
+  190  cd /home/ec2-user/Arsenii
+  191  cd /home/ec2-user/Arsenii; d=$(date +%d.%m.%y)
+  192  history > commands_history_$d.txt
+  193  tar -czf archive_${d}.tar.gz *_"$d".txt commands_history_"$d".txt
+  194  tar -tzf /home/ec2-user/Arsenii/archive_$(date +%d.%m.%y).tar.gz
+  195  crontab -e
+  196  vi permission_checker.sh
+  197  ./permission_checker.sh
+  198  cd /opt
+  199  mkdir -p 041124-wde/random_files
+  200  mkdir -p 041124-wde/even_files
+  201  cd /opt/041124-wde/random_files
+  202  for i in {1..100}; do   touch $RANDOM; done
+  203  ls
+  204  cd /opt/041124-wde
+  205  nano move_even.sh
+  206  chmod +x move_even.sh
+  207  ./move_even.sh
+  208  ls /opt/041124-wde/random_files
+  209  exit
+  210  cd  /opt/01082025-ptm/katya
+  211  /opt
+  212  ls -la
+  213  cd opt/
+  214  ls -l
+  215  cd /opt/010825-ptm
+  216  ls -l
+  217  cd katya
+  218  mkdir katya
+  219  ls -l
+  220  cd katya
+  221  touch task_katya.sh
+  222  ls -l
+  223  vi task_katya.sh
+  224  . /task_katya.sh
+  225  ./task_katya.sh
+  226  chmod u+x task_katya.sh
+  227  ls -l
+  228  ./task_katya.sh
+  229  crontab -e
+  230  ls -l
+  231  vi task_katya.sh
+  232  ls -l
+  233  ./task_katya.sh
+  234  ls -l
+  235  tar -czvf /opt/010825-ptm/katya/katya/files.tar.gz*out.log
+  236  history > history.txt
+  237  ls -l
+  238  tar -tzvf files.tar.gz * history.txt
+  239  tar -tzf /opt/010825-ptm/katya/katya/files.tar.gz * history.txt
+  240  tar -czvf files.tar.gz * history.txt
+  241  ls -l
+  242  crontab -e
+  243  ls -al /
+  244  ls -al /home
+  245  env
+  246  cd /opt/150825-wde/Andreev_V/
+  247  ls -al
+  248  nano script.sh
+  249  ls -al
+  250  chmod +x script.sh 
+  251  ./script.sh 
+  252  pwd
+  253  exit
+  254  ls -al /opt/150825-wde/Andreev_V/
+  255  exit
+  256  ps -ef
+  257  ls -al
+  258  ls -al /
+  259  ls -al / home
+  260  ls -al/home
+  261  ls -al /home
+  262  ls -al
+  263  env
+  264  ls -l
+  265  ls -al
+  266  chmod u-x file.txt
+  267  ls -al
+  268  cat /etc/passwd
+  269  addgroup new
+  270  help -h
+  271  df -h
+  272  cd
+  273  nano script-1.sh
+  274  chmode +x script-1.sh
+  275  ./script-1.sh
+  276  chmode a+x script-1.sh
+  277  chmod +x script-1.sh
+  278  ./script-1.sh 
+  279  nano script-1.sh
+  280  .
+  281  ./script-1.sh 
+  282  nano script-1.sh
+  283  ./script-1.sh 
+  284  cd /opt
+  285  ls
+  286  cd 010825-ptm
+  287  ls
+  288  cd
+  289  ls
+  290  /home/ec2-user/opt/learning_git/010825-ptm
+  291  cd /home/ec2-user/opt/learning_git/010825-ptm
+  292  ls
+  293  cd Roman
+  294  ls
+  295  copy permission_checker.sh /opt/010825-ptm/roman/
+  296  cp permission_checker.sh /opt/010825-ptm/roman/
+  297  ls /opt/010825-ptm/roman
+  298  cd /opt/010825-ptm/r
+  299  cd /opt/010825-ptm/roman/
+  300  nano permission_checker.sh
+  301  ./permission_checker.sh
+  302  pwd
+  303  nano permission_checker.sh
+  304  ./permission_checker.sh
+  305  nano /opt/010825-ptm/katya
+  306  cat /opt/010825-ptm/katya/permission_checker.sh 
+  307  nano permission_checker.sh
+  308  exit
+  309  cd /opt/010825-ptm/al/
+  310  ls -la
+  311  exit
+  312  crontab --help
+  313  crontab -l
+  314  env
+  315  tar --help
+  316  cd /opt/chumak
+  317  ls -l
+  318  tar -czfv /tmp/arch.tar.gz *.*
+  319  tar -czf /tmp/arch.tar.gz *.*
+  320  tar -czvf /tmp/arch.tar.gz *.*
+  321  cd /tmp
+  322  du
+  323  du -h
+  324  ls -l
+  325  ls -h arch.tar.gz 
+  326  tar -tvf arch.tar.gz 
+  327  tar -tf arch.tar.gz 
+  328  tar -t arch.tar.gz 
+  329  tar -f arch.tar.gz 
+  330  tar -vf arch.tar.gz 
+  331  tar -tvf arch.tar.gz 
+  332  mv arch.tar.gz arch
+  333  ls
+  334  file arch 
+  335  mv arch arch.txt
+  336  ls
+  337  cat arch.txt 
+  338  file arch 
+  339  file arch.txt 
+  340  exit
+  341  ssh ec2-user@linux.itcareerhub.de
+  342  crontab --help
+  343  crontab -l
+  344  cd /opt/010825-ptm/al/
+  345  vi task_al.sh
+  346  nano tas_al.sh
+  347  mv tas_al.sh >> task_al.sh 
+  348  mv tas_al.sh > task_al.sh 
+  349  cp tas_al.sh > task_al.sh 
+  350  chmod 744 tas_al.sh
+  351  nano tas_al.sh
+  352  ./tas_al.sh 
+  353  ./tas_al.sh
+  354  exit
+  355  cd opt/010825-ptm/katya
+  356   cd opt/010825-ptm/
+  357   cd /opt/010825-ptm/
+  358  cd katya
+  359  ls -l
+  360  cd katya
+  361  ls -l
+  362  vi task_katya.sh
+  363  cd /opt/010825-ptm/SEREGA
+  364  vi task_sergey.sh
+  365  chmod 744 task_sergey.sh 
+  366  ./task_sergey.sh 
+  367  ls
+  368  vi task_sergey.sh 
+  369  ./task_sergey.sh 
+  370  ls
+  371  cd /opt/010825-ptm/kateryna/
+  372  vi task_kateryna.sh
+  373  chmod 744 task_kateryna.sh 
+  374  ./task_kateryna.sh 
+  375  ls 
+  376  vi task_kateryna.sh 
+  377  ls
+  378  ls -1
+  379  vi task_kateryna.sh 
+  380  ./task_kateryna.sh 
+  381  ls -1
+  382  vi task_kateryna.sh 
+  383  ./task_kateryna.sh 
+  384  ls
+  385  ls -1
+  386  export EDITOR=vi
+  387  crontab -e
+  388  crontab -l
+  389  history | tail -n 50 > history_kateryna.txt
+  390  tar -czvf kateryna_files.tar.gz *_* history_kateryna.txt
+  391  tar -tvf kateryna_files.tar.gz
+  392  crontab -e
+  393  crontab -l
+  394  ./task_kateryna.sh 
+  395  crontab -e
+  396  ./task_kateryna.sh 
+  397  vi task_kateryna.sh 
+  398  crontab -e
+  399  exit
+  400  cd /opt/010825-ptm/al/
+  401  ls -la
+  402  mv tas_al.sh task_al.sh
+  403  ls -la
+  404  echo 1_
+  405  echo 10_
+  406  rm -r 1_ 10_ 10.10.25 2_ 3_ 4_ 5_ 6_ 7_ 8_ 9_
+  407  ls -la
+  408  nano task_al.sh 
+  409  rm -r task_al.sh 
+  410  nano script_8.sh
+  411  chmod 744 script_8.sh
+  412  ls -l
+  413  ./script_8.sh 
+  414  nano script_8.sh
+  415  ./script_8.sh 
+  416  ls -l
+  417  nano script_8.sh
+  418  ./script_8.sh 
+  419  ls -l
+  420  nano script_8.sh
+  421  ./script_8.sh -v
+  422  nano script_8.sh
+  423  ls -l
+  424  echo -e '#!/bin/bash\nDATE=$(date +%d.%m.%y)\nfor i in {1..10}; do touch $i_$DATE; done\nhistory > history.log\ntar -czf task_al_files_and_history.tar.gz *_${DATE} history.log\nrm *_${DATE} history.log' > task_al.sh && chmod +x task_al.sh && ./task_al.sh
+  425  ls -l
+  426  tar -tf task_al_files_and_history.tar.gz 
+  427  ls -l
+  428  echo 13.10.25 
+  429  rm *gz
+  430  rm 13.10.25 
+  431  ls -l
+  432  echo -e '#!/bin/bash\nDATE=$(date +%d.%m.%y)\nfor i in {1..10}; do touch $i'_'$DATE; done\nhistory > history.log\ntar -czf task_al_files_and_history.tar.gz *_${DATE} history.log\nrm *_${DATE} history.log' > task_al.sh && chmod +x task_al.sh && ./task_al.sh
+  433  ls -l
+  434  rm -r 13.10.25 task_al_files_and_history.tar.gz 
+  435  ls -l
+  436  clear history
+  437  history
+  438  clear
+  439  nano task_al.sh
+  440  rm task_al.sh 
+  441  clear
+  442  nano task_al.sh
+  443  chmod 744 task_al.sh
+  444  crontab -e
+  445  ls -l
+  446  ./task_al.sh
+  447  ls -l
+  448  history | tail -n 15 > history.log\ntar -czf hw13.tar.gz *_${DATE} history.log\nrm *_${DATE} history.log
+  449  ls -l
+  450  history | tail -n 15 > history.log ; tar -czf hw13.tar.gz *_${DATE} history.log ; rm *_${DATE} history.log
+  451  ls -l
+  452  crontab -e
+  453  echo out.log
+  454  echo hw13.tar.gz 
+  455  tar -tv hw13.tar.gz 
+  456  tar -tf hw13.tar.gz 
+  457  rm hw13.tar.gz 
+  458  history > history.log ; tar -czf hw13.tar.gz *_${DATE} history.log ; rm *_${DATE} history.log
+  459  history > history.log ; tar -czf hw13.tar.gz *'_'${DATE} history.log ; rm *_${DATE} history.log
+  460  evm
+  461  evn
+  462  env
+  463  echo $DATE
+  464  DATE=$(date +%d.%m.%y) ; history > history.log ; tar -czf hw13.tar.gz *_${DATE} history.log ; rm *_${DATE} history.log
+  465  ls -l
+  466  echo history.logntar 
+  467  rm history.logntar 
+  468  ls -l
+  469  echo out.log 
+  470  rm out.log 
+  471  tar -tf hw13.tar.gz 
+  472  exit
+  473  ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%mem | head -n 6
+  474  exit
+  475  cd opt/010825-ptm/
+  476  cd opt/010825-ptm
+  477  cd opt
+  478  ls
+  479  whereis 010825-ptm/
+  480  whereis vladimir
+  481  ks
+  482  cd ..
+  483  cd home
+  484  ls
+  485  cd 010825-ptm
+  486  ks
+  487  ls
+  488  mkdir vladimir
+  489  cd vladimir
+  490  clear
+  491  touch task_Vovka.sh
+  492  nano task_Vovka.sh 
+  493  bash task_Vovka.sh 
+  494  nano task_Vovka.sh 
+  495  bash task_Vovka.sh 
+  496  ls
+  497  touch %d.%m.%y 
+  498  rm %d.%m.%y 
+  499  ls
+  500  nano task_Vovka.sh 
+  501  bash task_Vovka.sh 
+  502  ls
+  503  rm %d.%m.%y.txt 
+  504  nano task_Vovka.sh 
+  505  bash task_Vovka.sh 
+  506  ls
+  507  rm \$%d.\$%m.\$%y.txt 
+  508  ls
+  509  lsclear
+  510  clear
+  511  ls
+  512  nano task_Vovka.sh 
+  513  bash task_Vovka.sh 
+  514  ls
+  515  nano task_Vovka.sh 
+  516  bash task_Vovka.sh 
+  517  nano task_Vovka.sh 
+  518  bash task_Vovka.sh 
+  519  ls
+  520  clear
+  521  ls
+  522  bash task_Vovka.sh 
+  523  nano task_Vovka.sh 
+  524  bash task_Vovka.sh 
+  525  ls
+  526  nano task_Vovka.sh 
+  527  ls
+  528  bash task_Vovka.sh 
+  529  ls
+  530  nano task_Vovka.sh 
+  531  ls
+  532  bash task_Vovka.sh 
+  533  ls
+  534  nano task_Vovka.sh 
+  535  bash task_Vovka.sh 
+  536  ls
+  537  nano task_Vovka.sh 
+  538  bash task_Vovka.sh 
+  539  ls
+  540  nano task_Vovka.sh 
+  541  bash task_Vovka.sh 
+  542  ls
+  543  clear
+  544  ls
+  545  bash task_Vovka.sh 
+  546  ls
+  547  bash task_Vovka.sh 
+  548  nano task_Vovka.sh 
+  549  clear
+  550  tar -cf VovkinArchive.tar *.txt
+  551  tar -cf VovkinArchive.tar .txt
+  552  ls
+  553  rm VovkinArchive.tar 
+  554  ls
+  555  clear
+  556  crontab -l
+  557  crontab -e
+  558  ls
+  559  crontab -e
+  560  crontab -l
+  561  crontab -e
+  562  crontab -l
+  563  ls
+  564  crontab -e
+  565  crontab -l
+  566  cat /var/spool/mail/ec2-user
+  567  crontab -e
+  568  ls
+  569  crontab -e
+  570  ls
+  571  crontab -e
+  572  cat /var/spool/mail/ec2-user
+  573  cat /var/spool/mail/ec2-user | head -50
+  574  cat /var/spool/mail/ec2-user | tail -50
+  575  cd ..
+  576  pwd
+  577  crontab -e
+  578  pwd
+  579  /home/ec2-user
+  580  crontab -e
+  581  clear
+  582  cd /010825-ptm
+  583  ls
+  584  cd 010825-ptm
+  585  cd vladimir
+  586  ls
+  587  crontab -l
+  588  ls
+  589  crontab -e
+  590  cat /var/spool/mail/ec2-user | tail -39
+  591  touch outist.logarifm
+  592  crontab -e
+  593  cat /var/spool/mail/ec2-user | tail -39
+  594  ls
+  595  crontab -e
+  596  ls
+  597  cat outist.logarifm 
+  598  ls
+  599  cat outist.logarifm 
+  600  ls
+  601  crontab -e
+  602  cat /var/spool/mail/ec2-user
+  603  clear
+  604  cat /var/spool/mail/ec2-user | tail -30
+  605  clear
+  606  nano task_Vovka.sh 
+  607  cat outist.logarifm 
+  608  mv outist.logarifm outist.log
+  609  ls
+  610  crontab -e
+  611  ls
+  612  cat outist.log 
+  613  ls
+  614  cat outist.log 
+  615  crontab -e
+  616  chmod u+x task_Vovka.sh 
+  617  ls
+  618  cat outist.log 
+  619  crontab -e
+  620  ls
+  621  clear
+  622  cat outist.log 
+  623  ls
+  624  crontab -e
+  625  cat /var/spool/mail/ec2-user | tail -30
+  626  /pwd
+  627  pwd
+  628  cat outist.log
+  629  ls
+  630  crontab -e
+  631  cat outist.log 
+  632  clear
+  633  cat outist.log 
+  634  ls
+  635  cat outist.log 
+  636  crontab -l
+  637  cat outist.log 
+  638  ;s
+  639  ls
+  640  clear
+  641  cat outist.log 
+  642  cat outist.log | tail -19
+  643  ls
+  644  crontab -e
+  645  cat outist.log | tail -19
+  646  clear
+  647  cat outist.log | tail -19
+  648  clear
+  649  cat outist.log | tail -19
+  650  clear
+  651  ls
+  652  cat outist.log 
+  653  ls
+  654  cat outist.log 
+  655  clear
+  656  cat outist.log 
+  657  crontab -e
+  658  clear
+  659  ls
+  660  history
+  661  clear
+  662  ./task_Vovka.sh 
+  663  lskls
+  664  ls
+  665  crontab -e
+  666  tar -cf VovkinArchive.tar 1_14.10.25.txt 2_14.10.25.txt 3_14.10.25.txt 4_14.10.25.txt 5_14.10.25.txt 6_14.10.25.txt 7_14.10.25.txt 8_14.10.25.txt 9_14.10.25.txt 10_14.10.25.txt 
+  667  ls
+  668  cat VovkinArchive.tar 
+  669  clear
+  670  tar -t VovkinArchive.tar 
+  671  tar -tf VovkinArchive.tar 
+  672  clear
+  673  ls
+  674  history
+  675  cat 
+  676  nano task_Vovka.sh 
+  677  crontab -l
+  678  tar -rf VovkinArchive.tar history >> history.txt
+  679  history >> realhistory.txt
+  680  tar -rf VovkinArchive.tar history.txt
+  681  tar -tf VovkinArchive.tar history.txt
+  682  tar -cf VovkinArchive.tar 1_14.10.25.txt 2_14.10.25.txt 3_14.10.25.txt 4_14.10.25.txt 5_14.10.25.txt 6_14.10.25.txt 7_14.10.25.txt 8_14.10.25.txt 9_14.10.25.txt 10_14.10.25.txt realhistory.txt 
+  683  tar -tf VovkinArchive.tar history.txt
+  684  tar -tf VovkinArchive.tar 
+  685  logout
+  686  cat /proc/cpuinfo 
+  687  vi 1.txt
+  688  cd .ssh/
+  689  echo "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC8LEiCqr9I7HpH2GP+QTQqDCwaAI/+2Pe43GndtfwGaW2KC7zm4KYKSoaf6AXtEV35KhOAous036uTaOTX60Z0mYcELW93W8/D815J6WYFjNHETpt2KekK/puA8nPGZEHfPT21QIfjXg47VbwTbQsTEjTrmEXSkrjJiaQcOQJ240+7HQFOvBZwBb9w2E/GLZIm2rNRSl9dKaKloig2vXsY86tbbQQ+mZIFozlm6vfi4/5cSK/K0cGKFJwQKoL7lmt2S7jNJ0tUdaSPS+NYig/0vDRgNJX9miGpFB94Jk8my+BkskoTh4t5B43AmmC1XojlAWoP9uUd5uQJLanIlM9Hns7H9OwAuGlJj8k1XcNUjKoIv76+VT85JUDKYqwRvT7zfKLesDbcvegT+sk/hchq27e+Co5UmE1lgSPbuQqXMqxib3l2H40zIj1G57RgMEssVtDqv547UcG5DzkHUAzult8WjBeZKFaGS/JTuf/nx07wouddzH1SzIDJ7DyMDPlEl3ddc5TZUEGPgqTpHSuj7+Tmrv8VB/hx1k9ZSh1aHl0Z8LT6F2xP4HKakbavLZCJGee0+5soRRIZ+QGvC0TVQkKdYvzX3LwTCdq5rQzxM444H8PFnE72jIaTDeo+ZbuxlfM/JwTjxT/SQXu+cYDkxrT2gZCmEieVTo9erHKrRQ== egeibel@student.42berlin.de" >> authorized_keys
+  690  exit
+  691  pwd
+  692  ls
+  693  cd 010825-ptm
+  694  ls
+  695  mkdir fisting
+  696  ls
+  697  clear
+  698  logout
+  699  ls
+  700  cd 010825-ptm
+  701  ls
+  702  cd 010825-ptm
+  703  ls
+  704  rm -r fisting
+  705  ls
+  706  ls 
+  707  cd opt
+  708  ls -l
+  709  cd 010825-ptm
+  710  cd
+  711  ls
+  712  cd 010825-ptm
+  713  ls- l
+  714  ls -l
+  715  cd kirill
+  716  ls -l
+  717  vi permission_checker.sh
+  718  chmod +x permission_checker.sh
+  719  ./permission_checker.sh
+  720  vi permission_checker.sh
+  721  cd 010825-ptm
+  722  ls -l
+  723  cd kirill
+  724  ls -l
+  725  cd opt/010825-ptm
+  726  cd opt
+  727  ls
+  728  cd ..
+  729  ls
+  730  opt
+  731  cd opt
+  732  ls
+  733  exit
+  734  cd 010825-ptm
+  735  ls -l
+  736  cd kirill
+  737  ls
+  738  ls -a
+  739  ls -l
+  740  vi task_kirill.sh
+  741  ls
+  742  ls -l
+  743  cd opt
+  744  ls
+  745  cd opt
+  746  cd opt/
+  747  cd 010825-ptm
+  748  cd ..
+  749  cd 010825-ptm
+  750  ls
+  751  cd roman
+  752  ls
+  753  cd .
+  754  cd ..
+  755  crontab -e
+  756  cd /opt
+  757  cd /010825-ptm
+  758  ls
+  759  cd 010825-ptm
+  760  cd roman
+  761  ls
+  762  ls -l
+  763  date 
+  764  crontab -e 
+  765  cd 010825-ptm
+  766  cd kirill
+  767  ls -l
+  768  vi task_kirill.sh
+  769  date
+  770  date + %d
+  771  date %d
+  772  date + d
+  773  date + %D
+  774  date  %D
+  775  date %D
+  776  date
+  777  date + "%d"
+  778  date + "%d.%m.%y"
+  779  date +"%d.%m.%y"
+  780  date +%d.%m.%y
+  781  vi task_kirill.sh
+  782  chmod +x task_kirill.sh
+  783  ./task_kirill.sh
+  784  ls -l
+  785  ./task_kirill.sh
+  786  cd task_kirill.sh
+  787  vi task_kirill.sh
+  788  cat task_kirill.sh
+  789  ./task_kirill.sh
+  790  ls -l
+  791  pwd
+  792  crontab -e
+  793  crontab -l
+  794  history > history.txt
+  795  cat history.txt
+  796  tar -czvf kirill_archive.tar.gz *_$(date +"%d.%m.%y") history.txt
+  797  ls -l kirill_archive.tar.gz
+  798  crontab -e
+  799  vi task_kirill.sh
+  800  crontab -e
+  801  cd opt/010825-ptm
+  802  cd opt
+  803  cd 010825-ptm
+  804  ls
+  805  cd /opt
+  806  ls
+  807  cd 010825-ptm/roman
+  808  ls
+  809  nano task_ROMAN.sh 
+  810  history > history.txt
+  811  ls
+  812  nano history.txt
+  813  ls
+  814  tar -tzf files_archive.tar.gz 
+  815  tar -tzf files_archive_2.tar.gz *_$ 
+  816  tar -tzf files_archive_2.tar.gz *_
+  817  tar -tzf files_archive_2.tar.gz *_*
+  818  tar -сzf files_archive_2.tar.gz *_*
+  819  tar -czf files_archive_2.tag.gz *_*
+  820  tar -tzf files_archive_2.tag.gz
+  821  ls
+  822  rm files_archive_2.tag.gz 
+  823  history > history.txt
+  824  tar czf files_archive_date.tar.gz *_* history.txt
+  825  ls
+  826  rm files_archive.tar.gz 
+  827  ls
+  828  tar tzf files_archive_date.tar.gz 
+  829  tar czf files_archive_date.tar.gz *_??.??.?? history.txt
+  830  tar tzf files_archive_date.tar.gz 
+  831  history > history.txt
+  832  nano history.txt 
+  833  tar czf files_archive_date.tar.gz *_??.??.?? history.txt
+  834  tar tzf files_archive_date.tar.gz 
+  835  scp ssh ec2-user@linux.itcareerhub.de:/home/ec2-user/opt/learning_git/010825-ptm/Roman/permission_checker.sh /c/Users/ICH/Desktop
+  836  pwd
+  837  scp ssh ec2-user@linux.itcareerhub.de:/opt/010825-ptm/roman/files_archive_date.tar.gz /c/Users/ICH/Desktop
+  838  exit
+  839  env
+  840  export MY_VAR=hello
+  841  export var =world
+  842  export var=world
+  843  echo $MY_VAR $var
+  844  data
+  845  env
+  846  top
+  847  clear
+  848  ps -ef
+  849  df -h
+  850  free -m
+  851  cat/etc/os-release
+  852  cat /etc/os-release
+  853  cat /proc/cpuinfo
+  854  export VASILE_VARIABLE=150825-wde
+  855  echo $VASILE_VARIABLE
+  856  ls -la
+  857  export VASILE_VARIABLE=150825-wde
+  858  echo $VASILE_VARIABLE
+  859  sudo mkdir -p /opt/150825-wde/Vasile
+  860  ls -al /opt/150825-wde/Vasile
+  861  sudo touch /opt/150825-wde/Vasile/.process_management
+  862  ls -al /opt/150825-wde/Vasile
+  863  date >> /opt/150825-wde/Vasile/.process_management
+  864  export VASILE_VARIABLE=150825-wde
+  865  echo $VASILE_VARIABLE
+  866  mkdir -p /opt/150825-wde/Vasile
+  867  touch /opt/150825-wde/Vasile/.process_management
+  868  exit
+  869  export VASILE_VARIABLE=150825-wde
+  870  mkdir -p ~/150825-wde/Vasile
+  871  touch ~/150825-wde/Vasile/.process_management
+  872  date >> ~/150825-wde/Vasile/.process_management
+  873  echo "Welcome to Amazon server" >> ~/150825-wde/Vasile/.process_management
+  874  #free -h | grep Mem | awk {print "MemTotal: "$2}' >> ~/150825-wde/Vasile/.process_management 
+  875  ##free -h | grep Mem | awk {print MemTotal: "$2}' >> ~/150825-wde/Vasile/.process_management 
+  876  ps -eo user | grep -c ^root >> ~/150825-wde/Vasile/.process_management
+  877  printenv | grep VASILE_VARIABLE >> ~/150825-wde/Vasile/.process_management
+  878  ps -ef | grep "[s]shd -D" | awk '{print "PID "$2" PPID "$3}' >> ~/150825-wde/Vasile/.process_management
+  879  export VASILE_VARIABLE=150825-wde
+  880  ls -al
+  881  mkdir -p ~/150825-wde/Vasile
+  882  cat /150825-wde/Vasile
+  883  cat /150825-wde
+  884  touch ~/1508025-wde/Vasile/process_management.txt
+  885  touch ~/150825-wde/Vasile/process_management.txt
+  886  echo "=== Date ===" >> ~/150825-wde/Vasile/process_management.txt 
+  887  date >> ~/150825-wde/Vasile/process_management.txt 
+  888  echo "" >> ~/150825-wde//Vasile/process_management.txt 
+  889  echo "=== Root filesystem usage ===" >> ~/150825-wde/Vasile/proces_management.txt
+  890  df -h / | tail -n 1 >> ~/150825-wde/Vasile/proces_management.txt
+  891  echo "" >> ~/150825-wde/Vasile/proces_management.txt
+  892  echo "=== Last 3 commands from history ===" >> ~/150825-wde/Vasile/proces_management.txt
+  893  history | tail -n 3 >> ~/150825-wde/Vasile/proces_management.txt
+  894  echo "" >> ~/150825-wde/Vasile/proces_management.txt
+  895  echo "=== Users with cron in /etc/passwd ===" >> ~/150825-wde/Vasile/proces_management.txt
+  896  grep cron /etc/passwd >> ~/150825-wde/Vasile/proces_management.txt
+  897  echo "" >> ~/150825-wde/Vasile/proces_management.txt
+  898  echo "=== Number of lines with root in /etc/group ===" >> ~/150825-wde/Vasile/proces_management.txt
+  899  grep root /etc/group | wc -l >> ~/150825-wde/Vasile/proces_management.txt
+  900  echo "" >> ~/150825-wde/Vasile/proces_management.txt
+  901  echo "Modified with text editor" >> ~/150825-wde/Vasile/proces_management.txt
+  902  echo "" >> ~/150825-wde/Vasile/proces_management.txt
+  903  echo "=== My environment variable ===" >> ~/150825-wde/Vasile/proces_management.txt
+  904  printenv | grep VASILE_VARIABLE >> ~/150825-wde/Vasile/proces_management.txt
+  905  echo "" >> ~/150825-wde/Vasile/proces_management.txt
+  906  cat ~/150825-wde/Vasile/proces_management.txt
+  907  cp ~/150825-wde/Vasile/proces_management.txt ~/Desktop/proces_management_vasile.txt
+  908  cat ~/150825-wde/Vasile/proces_management.txt
+  909  scp ec2-user@adresa_server:~/150825-wde/Vasile/proces_management.txt ~/Desktop/
+  910  scp ec2-user@linux.itcareerhub.de:~/150825-wde/Vasile/proces_management.txt ~/Desktop/
+  911  ~/150825-wde/Vasile/proces_management.txt
+  912  cat ~/150825-wde/Vasile/proces_management.txt
+  913  nano ~/150825-wde/Vasile/proces_management.txt
+  914  cp ~/150825-wde/Vasile/proces_management.txt ~/proces_management_vasile.txt
+  915  cd /home/Vasile
+  916  cd/home/
+  917  ls -l ~/150825-wde/Vasile/
+  918  cat ~/150825-wde/Vasile/proces_management.txt
+  919  cp ~/150825-wde/Vasile/proces_management.txt ~/proces_management_vasile.txt
+  920  scp ec2-user@linux.itcareerhub.de:~/proces_management_vasile.txt ~/Desktop/
+  921  crontab --help
+  922  cd /opt/010825-ptm/SEREGA
+  923  ls -la
+  924  rm -f task_sergey.sh
+  925  ls -la
+  926  cat.1.txt
+  927  vi .script.sh
+  928  vi .script.sh.swp
+  929  vi permission_checker.sh
+  930  vi 1.txt
+  931  vi task_sergey.sh
+  932  rm -f task_sergey.sh
+  933  vi task_SEREGA.sh
+  934  ls -la
+  935  chmod +744 
+  936  chmod 744 
+  937  срьщв 744 
+  938  chmod 744 
+  939  chmod 744 task_SEREGA.sh 
+  940  . task_SEREGA.sh 
+  941  ./task_SEREGA.sh 
+  942  ls
+  943  ./task_SEREGA.sh 
+  944  ls
+  945  ls -la
+  946  cd /opt/010825-ptm/SEREGA
+  947  ls
+  948  ls -la
+  949  history > history.txt
+  950  ls
+  951  ls -la
+  952  cat history.txt
+  953  tar -czf /tmp/010825-tmp/SEREGA/my.tar.gz hystory.txt 
+  954  3_10.10.25
+  955  tar -czf /opt/010825-ptm/SEREGA/my.tar.gz history 3_10.10.25
+  956  tar -czf /tmp/010825-tmp/SEREGA/my.tar.gz hystory.txt
+  957  clear
+  958  tar -czf /tmp/010825-tmp/SEREGA/my.tar.gz hystory.txtls
+  959  ls
+  960  tar -czf /tmp/010825-tmp/SEREGA/my.tar.gz history.txt *.25
+  961  ls
+  962  tar -czf /tmp/010825-tmp/SEREGA/my.tar.gz history.txt *.20.10.25
+  963  ls
+  964  tar -czf /tmp/010825-tmp/SEREGA/my.tar.gz history.txt
+  965  ls
+  966  ls -la
+  967  tar -czf /opt/010825-tmp/SEREGA/my.tar.gz history.txt *20.10.25
+  968  ls -la
+  969  tar -czf /opt/010825-tmp/SEREGA/my.tar.gz history.txt 
+  970  ls -la
+  971  tar -czf /opt/010825-tmp/SEREGA/1.tar.gz
+  972  ls -la
+  973  tar -czf /opt/010825-tmp/SEREGA/my.tar.gz history.txt 1_20.10.25 2_20.10.25 3_20.10.25 4_20.10.25 5_20.10.25 6_20.10.25 7_20.10.25 8_20.10.25 9_20.10.25 10_20.10.25
+  974  ls -la
+  975  tar -czf my.tar.gz history.txt 1_20.10.25 2_20.10.25 3_20.10.25 4_20.10.25 5_20.10.25 6_20.10.25 7_20.10.25 8_20.10.25 9_20.10.25 10_20.10.25
+  976  ls -la
+  977  crontab --help
+  978  cd DARYNA
+  979  cd Daryna
+  980  ls -l
+  981  cd 010825-ptm
+  982  ls -l
+  983  mkdir Daryna
+  984  cd Daryna
+  985  export EDITOR=nano
+  986  nano task_Daryna.sh
+  987  chmod +x task_Daryna.sh
+  988  ./task_Daryna.sh
+  989  ls
+  990  crontab -e
+  991  crontab -l
+  992  history > history.txt
